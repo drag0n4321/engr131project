@@ -1,0 +1,145 @@
+classdef ENGR131_26S_D2_Team7 < matlab.apps.AppBase
+   % Properties that correspond to app components
+   properties (Access = public)
+       UIFigure                     matlab.ui.Figure
+       CenterPanel                  matlab.ui.container.Panel
+       SavecurrentdatafileasButton  matlab.ui.control.Button
+       LoaddatafilenameButton       matlab.ui.control.Button
+       UIAxes                       matlab.ui.control.UIAxes
+       LeftPanel                    matlab.ui.container.Panel
+       TextArea_4                   matlab.ui.control.TextArea
+       TextArea_3                   matlab.ui.control.TextArea
+       ProgressSlider               matlab.ui.control.Slider
+       ProgressSliderLabel          matlab.ui.control.Label
+       TextArea_2                   matlab.ui.control.TextArea
+       TextArea                     matlab.ui.control.TextArea
+       PumpLamp                     matlab.ui.control.Lamp
+       PumpLampLabel                matlab.ui.control.Label
+       DryingLamp                   matlab.ui.control.Lamp
+       DryingLampLabel              matlab.ui.control.Label
+       DoorLamp                     matlab.ui.control.Lamp
+       DoorLampLabel                matlab.ui.control.Label
+       HeaterLamp                   matlab.ui.control.Lamp
+       HeaterLampLabel              matlab.ui.control.Label
+       WashingLamp                  matlab.ui.control.Lamp
+       WashingLampLabel             matlab.ui.control.Label
+   end
+   % Component initialization
+   methods (Access = private)
+       % Create UIFigure and components
+       function createComponents(app)
+           % Create UIFigure and hide until all components are created
+           app.UIFigure = uifigure('Visible', 'off');
+           app.UIFigure.Position = [100 100 651 480];
+           app.UIFigure.Name = 'MATLAB App';
+           % Create LeftPanel
+           app.LeftPanel = uipanel(app.UIFigure);
+           app.LeftPanel.Position = [1 1 220 480];
+           % Create WashingLampLabel
+           app.WashingLampLabel = uilabel(app.LeftPanel);
+           app.WashingLampLabel.HorizontalAlignment = 'right';
+           app.WashingLampLabel.Position = [108 323 51 22];
+           app.WashingLampLabel.Text = 'Washing';
+           % Create WashingLamp
+           app.WashingLamp = uilamp(app.LeftPanel);
+           app.WashingLamp.Position = [173 323 20 20];
+           % Create HeaterLampLabel
+           app.HeaterLampLabel = uilabel(app.LeftPanel);
+           app.HeaterLampLabel.HorizontalAlignment = 'right';
+           app.HeaterLampLabel.Position = [118 231 41 22];
+           app.HeaterLampLabel.Text = 'Heater';
+           % Create HeaterLamp
+           app.HeaterLamp = uilamp(app.LeftPanel);
+           app.HeaterLamp.Position = [173 231 20 20];
+           % Create DoorLampLabel
+           app.DoorLampLabel = uilabel(app.LeftPanel);
+           app.DoorLampLabel.HorizontalAlignment = 'right';
+           app.DoorLampLabel.Position = [128 352 31 22];
+           app.DoorLampLabel.Text = 'Door';
+           % Create DoorLamp
+           app.DoorLamp = uilamp(app.LeftPanel);
+           app.DoorLamp.Position = [173 352 20 20];
+           % Create DryingLampLabel
+           app.DryingLampLabel = uilabel(app.LeftPanel);
+           app.DryingLampLabel.HorizontalAlignment = 'right';
+           app.DryingLampLabel.Position = [119 292 40 22];
+           app.DryingLampLabel.Text = 'Drying';
+           % Create DryingLamp
+           app.DryingLamp = uilamp(app.LeftPanel);
+           app.DryingLamp.Position = [173 292 20 20];
+           % Create PumpLampLabel
+           app.PumpLampLabel = uilabel(app.LeftPanel);
+           app.PumpLampLabel.HorizontalAlignment = 'right';
+           app.PumpLampLabel.Position = [123 261 36 22];
+           app.PumpLampLabel.Text = 'Pump';
+           % Create PumpLamp
+           app.PumpLamp = uilamp(app.LeftPanel);
+           app.PumpLamp.Position = [173 261 20 20];
+           % Create TextArea
+           app.TextArea = uitextarea(app.LeftPanel);
+           app.TextArea.Position = [97 409 107 25];
+           app.TextArea.Value = {'Status Indicators'};
+           % Create TextArea_2
+           app.TextArea_2 = uitextarea(app.LeftPanel);
+           app.TextArea_2.Position = [87 201 107 25];
+           app.TextArea_2.Value = {'Wash Count:'};
+           % Create ProgressSliderLabel
+           app.ProgressSliderLabel = uilabel(app.LeftPanel);
+           app.ProgressSliderLabel.HorizontalAlignment = 'right';
+           app.ProgressSliderLabel.Position = [117 134 53 22];
+           app.ProgressSliderLabel.Text = 'Progress';
+           % Create ProgressSlider
+           app.ProgressSlider = uislider(app.LeftPanel);
+           app.ProgressSlider.Position = [78 122 122 3];
+           % Create TextArea_3
+           app.TextArea_3 = uitextarea(app.LeftPanel);
+           app.TextArea_3.FontSize = 15;
+           app.TextArea_3.FontWeight = 'bold';
+           app.TextArea_3.Position = [22 445 76 25];
+           app.TextArea_3.Value = {'Team #7'};
+           % Create TextArea_4
+           app.TextArea_4 = uitextarea(app.LeftPanel);
+           app.TextArea_4.Position = [97 380 107 25];
+           app.TextArea_4.Value = {'Door Status:'};
+           % Create CenterPanel
+           app.CenterPanel = uipanel(app.UIFigure);
+           app.CenterPanel.Position = [221 1 431 480];
+           % Create UIAxes
+           app.UIAxes = uiaxes(app.CenterPanel);
+           title(app.UIAxes, 'Heating and Water Level Data')
+           xlabel(app.UIAxes, 'Time')
+           ylabel(app.UIAxes, '1 - Degrees, 2 - Percent full')
+           zlabel(app.UIAxes, 'Z')
+           app.UIAxes.Position = [60 177 314 228];
+           % Create LoaddatafilenameButton
+           app.LoaddatafilenameButton = uibutton(app.CenterPanel, 'push');
+           app.LoaddatafilenameButton.Position = [77 99 135 24];
+           app.LoaddatafilenameButton.Text = 'Load data file name:';
+           % Create SavecurrentdatafileasButton
+           app.SavecurrentdatafileasButton = uibutton(app.CenterPanel, 'push');
+           app.SavecurrentdatafileasButton.Position = [227 101 148 23];
+           app.SavecurrentdatafileasButton.Text = 'Save current data file as:';
+           % Show the figure after all components are created
+           app.UIFigure.Visible = 'on';
+       end
+   end
+   % App creation and deletion
+   methods (Access = public)
+       % Construct app
+       function app = ENGR131_26S_D2_Team7
+           % Create UIFigure and components
+           createComponents(app)
+           % Register the app with App Designer
+           registerApp(app, app.UIFigure)
+           if nargout == 0
+               clear app
+           end
+       end
+       % Code that executes before app deletion
+       function delete(app)
+           % Delete UIFigure when app is deleted
+           delete(app.UIFigure)
+       end
+   end
+end
+
